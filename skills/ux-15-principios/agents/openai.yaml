@@ -1,0 +1,4 @@
+interface:
+  display_name: "15 principios de UX"
+  short_description: "Mejora un flujo y compara resultados con 15 principios de UX"
+  default_prompt: "Usa $ux-15-principios para revisar este flujo, priorizar las dificultades y proponer pruebas de antes y después."

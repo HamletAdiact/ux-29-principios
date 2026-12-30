@@ -1,0 +1,13 @@
+[
+  {
+    "tarea": "Encontrar una reserva por el nombre del lugar",
+    "contexto": "Persona titular · pantalla de 390 × 844 · teclado virtual · misma lista de ejemplo",
+    "antes": {"completada": true, "acciones": 8, "retrocesos": 2, "errores": 0},
+    "despues": {"completada": true, "acciones": 5, "retrocesos": 0, "errores": 0},
+    "controles": {
+      "La búsqueda encuentra la misma reserva": "cumple",
+      "Al volver se conservan los filtros activos": "cumple",
+      "Solo se muestran reservas de la cuenta actual": "cumple"
+    }
+  }
+]

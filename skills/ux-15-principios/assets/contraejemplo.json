@@ -1,0 +1,13 @@
+[
+  {
+    "tarea": "Reprogramar una reserva",
+    "contexto": "Persona titular · escritorio · misma reserva ficticia",
+    "antes": {"completada": true, "acciones": 6, "segundos": 42.5},
+    "despues": {"completada": true, "acciones": 3, "segundos": 21},
+    "controles": {
+      "Se conserva la hora elegida": "cumple",
+      "Se puede revisar el cambio de precio antes de confirmar": "falla",
+      "Se recibe una única confirmación": "pendiente"
+    }
+  }
+]

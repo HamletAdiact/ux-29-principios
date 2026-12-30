@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes y después · Revisión de inventario</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#142f34;background:#f2f5f2;--verde:#09644f;--suave:#485e5d;--borde:#d5dfda}
+body{margin:0}main{max-width:980px;margin:auto;padding:28px 32px}
+header,.encabezado,.resumen,.acciones,.avance,.grupo,.titulo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:26px}.grupo{justify-content:flex-start}.marca{font-weight:750;color:var(--verde);display:flex;align-items:center;gap:9px}
+.marca svg{height:28px;width:28px}.marca small{font-weight:500;color:var(--suave);border-left:1px solid #bac8c1;padding-left:12px}
+button,input{font:inherit;cursor:pointer;accent-color:var(--verde)}:focus-visible{outline:3px solid #2164bc;outline-offset:3px}
+button{color:inherit;border:1px solid #becdc5;border-radius:8px;background:white;padding:8px 18px;font-size:.925rem;font-weight:600;min-height:42px}
+button:hover{background:#e5efeb}.versiones{display:flex;border:1px solid #b9cbc2;border-radius:11px;padding:3px;gap:3px;background:white}
+.versiones button{border:0}.versiones button[aria-pressed=true]{color:white;background:var(--verde)}
+h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.1rem);letter-spacing:-.04em;line-height:1.15}h2{font-size:1.05rem}
+.titulo{margin-bottom:16px}.titulo p{margin:6px 0 0}.titulo span,.codigo{font-size:.84rem;letter-spacing:.045em;font-weight:650;color:#395953}
+.resumen,.panel{background:white;border:1px solid var(--borde);border-radius:14px;box-shadow:0 2px 3px #162b2810}
+.resumen{padding:16px 21px;gap:22px;justify-content:flex-start;margin-bottom:16px}
+.numero{padding-right:21px;border-right:1px solid var(--borde);font-variant-numeric:tabular-nums}
+.numero strong{display:block;font-size:1.72em;letter-spacing:-.035em;color:#183d39;line-height:1.2}
+.numero span,.sutil{color:var(--suave);font-size:.9em}
+.aviso{flex:1;background:#fff2dc;border-left:4px solid #ac5a0b;color:#613200;padding:10px 14px;border-radius:6px;font-size:.94rem}
+.aviso strong{display:block}
+.aviso.listo{background:#e1f4ec;color:#104736;border-color:var(--verde)}
+.encabezado,.acciones{padding:12px 21px;min-height:64px}.acciones{border-top:1px solid var(--borde)}
+label{display:inline-flex;align-items:center;gap:7px;min-height:38px;cursor:pointer;font-size:.9rem}
+input{width:19px;height:19px;margin:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:13px 15px;text-align:right;border-top:1px solid #e1e9e5}
+thead th{color:#39514f;background:#f3f7f5;font-weight:600;font-size:.86rem;padding-block:10px}
+th:first-child{text-align:left;padding-left:21px}td:last-child,th:last-child{padding-right:21px}.fila{font-weight:600}
+.fila small{font-weight:450;color:#4f6262;margin-left:9px}
+.diferencia{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.diferencia b{min-width:40px}.sube,.baja{font-weight:700;color:#1b5666}.baja{color:#873518}
+.barras{width:98px;height:15px;position:relative;display:inline-block;background:linear-gradient(to right,#f0f3f3 49%,#58706e 49% 51%,#f0f3f3 51%);border-radius:3px}
+.barras i{display:block;position:absolute;top:3px;height:9px;background:currentColor;border-radius:2px;left:50%}.baja i{left:auto;right:50%}
+.avance{gap:15px}progress{width:150px;accent-color:var(--verde);height:12px}
+footer{margin-top:16px;color:var(--suave);font-size:.86rem;text-align:center}
+[hidden]{display:none!important}.solo{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:740px){main{padding:18px 14px}.titulo span,.marca small,.fila small{display:none}.resumen{gap:12px;padding:14px}.numero{padding-right:14px}.aviso{flex-basis:100%}.barras{width:62px}thead th,td,th{padding:10px 6px;font-size:.88rem}th:first-child{padding-left:12px}th:last-child,td:last-child{padding-right:12px}.encabezado,.acciones{padding:10px 14px}header{margin-bottom:20px}.versiones button{padding:6px 12px}}
+@media(max-width:580px){header{gap:10px}.marca{font-size:.92em}.marca svg{width:22px}.versiones{width:100%}.versiones button{flex:1}td,th,thead th{font-size:.84rem}thead th{font-size:.78rem}th:first-child{padding-left:9px}td:last-child,th:last-child{padding-right:9px}.diferencia{flex-direction:column;align-items:flex-end;gap:2px}.barras{width:44px}.diferencia b{min-width:0}.numero{font-size:.9rem}.acciones{align-items:flex-start}.panel .avance{gap:6px}progress{max-width:98px}.titulo p{font-size:.87rem}.resumen{padding:12px}.fila{overflow-wrap:anywhere}tbody th{max-width:100px}label{min-height:32px}.encabezado h2{font-size:1rem}}
+@media(max-width:390px){td,th,thead th{padding-inline:3px;font-size:.73rem}td:last-child,th:last-child{padding-right:6px}th:first-child{padding-left:6px}main{padding-inline:10px}.barras{width:36px}.numero span{font-size:.86em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="marca"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 9 16 2l13 7v14l-13 7-13-7zM3 9l13 7 13-7M16 16v14M10 5.5l13 7V18"/></svg>Inventario <small>Ejemplo interactivo</small></div>
+<div class="versiones" role="group" aria-label="Versión del ejemplo"><button type="button" id="antes" aria-pressed="false">Antes</button><button type="button" id="despues" aria-pressed="true">Después</button></div>
+</header>
+<div class="titulo"><div><h1>Revisión de existencias</h1><p class="sutil">Almacén central · Dos conteos de los mismos cuatro artículos</p></div><span>LOTE 024</span></div>
+<div class="resumen">
+<div class="numero"><span>Conteo inicial</span><strong id="inicio"></strong></div>
+<div class="numero"><span>Conteo actual</span><strong id="actual"></strong></div>
+<div class="aviso" role="status" id="aviso"></div>
+</div>
+<section class="panel" aria-labelledby="titulolista">
+<div class="encabezado"><h2 id="titulolista">Artículos · unidades</h2><label id="filtro"><input type="checkbox" id="cambios">Solo cambios</label></div>
+<table>
+<caption class="solo">Unidades por artículo según el conteo</caption>
+<thead><tr id="columnas"></tr></thead><tbody id="filas"></tbody>
+</table>
+<div class="acciones" id="acciones">
+<div class="avance"><progress value="0" max="2" id="barra" aria-label="Revisión de diferencias"></progress><span id="estado" role="status"></span></div>
+<button id="reiniciar" type="button">Restablecer revisión</button>
+</div>
+</section>
+<footer>Datos ficticios · La revisión se conserva solo en esta página y no modifica las existencias.</footer>
+</main>
+<script>
+'use strict';
+const datos = [
+    {id:'A',nombre:'Cuadernos',antes:80,ahora:90},
+    {id:'B',nombre:'Carpetas',antes:120,ahora:110},
+    {id:'C',nombre:'Sobres',antes:60,ahora:60},
+    {id:'D',nombre:'Libretas',antes:40,ahora:40}
+];
+const id = nombre => document.getElementById(nombre);
+const distintos = datos.filter(d => d.antes !== d.ahora);
+const max = Math.max(1, ...distintos.map(d => Math.abs(d.ahora-d.antes)));
+const total = clave => datos.reduce((s,d) => s+d[clave],0);
+const revisados = new Set();
+id('inicio').textContent = total('antes');
+id('actual').textContent = total('ahora');
+let actual = location.hash !== '#antes';
+function resumen() {
+    const faltan = distintos.length - revisados.size;
+    const aviso = id('aviso');
+    aviso.classList.toggle('listo', !actual || !faltan);
+    const titulo = document.createElement('strong');
+    titulo.textContent = actual ? distintos.length + ' artículos con cambios' : 'El total coincide';
+    const mensaje = actual ? 'Una subida y una bajada se compensan en el total.' : 'La diferencia entre los dos totales es de 0 unidades.';
+    aviso.replaceChildren(titulo, mensaje);
+    id('barra').max = distintos.length;
+    id('barra').value = revisados.size;
+    id('estado').textContent = faltan ? revisados.size + ' de ' + distintos.length + ' cambios revisados' : 'Revisión completa · 2 de 2';
+}
+function pintar() {
+    id('antes').setAttribute('aria-pressed',String(!actual));
+    id('despues').setAttribute('aria-pressed',String(actual));
+    id('acciones').hidden = id('filtro').hidden = !actual;
+    const columnas = actual ? ['Artículo','Inicial','Actual','Diferencia','Revisado'] : ['Artículo','Inicial','Actual'];
+    id('columnas').replaceChildren(...columnas.map(texto => {
+        const th=document.createElement('th'); th.scope='col'; th.textContent=texto; return th;
+    }));
+    id('filas').replaceChildren();
+    for(const d of actual && id('cambios').checked ? distintos : datos) {
+        const tr=id('filas').insertRow();
+        const nombre=document.createElement('th');
+        nombre.className='fila'; nombre.scope='row'; nombre.textContent=d.nombre;
+        const clave=document.createElement('small'); clave.textContent='REF '+d.id; nombre.append(clave);
+        tr.append(nombre);
+        tr.insertCell().textContent=d.antes;
+        tr.insertCell().textContent=d.ahora;
+        if(!actual) continue;
+        const dif=d.ahora-d.antes, vista=tr.insertCell(), revisar=tr.insertCell();
+        if(!dif) { vista.textContent='0'; revisar.textContent='—'; continue; }
+        const etiqueta=document.createElement('span'), eje=document.createElement('span');
+        etiqueta.className='diferencia '+(dif>0?'sube':'baja');
+        eje.className='barras'; eje.setAttribute('aria-hidden','true');
+        const barra=document.createElement('i'); barra.style.width=(50*Math.abs(dif)/max)+'%'; eje.append(barra);
+        const cifra=document.createElement('b'); cifra.textContent=(dif>0?'+':'−')+Math.abs(dif);
+        etiqueta.append(eje,cifra); vista.append(etiqueta);
+        const marca=document.createElement('input'); marca.type='checkbox';
+        marca.setAttribute('aria-label','Revisé el cambio de '+d.nombre);
+        marca.checked=revisados.has(d.id);
+        marca.addEventListener('change',()=>{if(marca.checked)revisados.add(d.id);else revisados.delete(d.id);resumen()});
+        revisar.append(marca);
+    }
+    resumen();
+}
+id('antes').onclick=()=>{actual=false;pintar()};
+id('despues').onclick=()=>{actual=true;pintar()};
+id('cambios').onchange=pintar;
+id('reiniciar').onclick=()=>{revisados.clear();id('cambios').checked=false;pintar()};
+pintar();
+</script>
+</body></html>

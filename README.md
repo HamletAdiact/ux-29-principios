@@ -1,12 +1,35 @@
-# 15 principios de UX
+# 29 principios de UX con evidencia bibliográfica
 
-**Una skill en español para revisar, diseñar y mejorar interfaces con pruebas de antes y después.**
+**Una skill en español para revisar y mejorar interfaces con pruebas de antes y después.** Cada principio enlaza a su fuente e incluye una decisión de diseño y una prueba observable.
 
-¿De qué sirve reducir de seis a tres los pasos para cambiar una reserva si la persona deja de ver el nuevo precio antes de confirmar? Esta skill pide al agente que compruebe el resultado de la tarea, los permisos y las opciones de recuperación antes de recomendar el cambio.
+[Consultar los 29 principios](skills/ux-15-principios/SKILL.md) · [Leer la evidencia y sus límites](skills/ux-15-principios/references/evidencia.md) · [Descargar las 37 referencias en BibTeX](https://raw.githubusercontent.com/HamletAdiact/ux-15-principios/main/skills/ux-15-principios/references/fuentes.bib) · [Licencia MIT](LICENSE)
 
-[Ver los 15 principios y sus pruebas](skills/ux-15-principios/SKILL.md) · [Comparar dos recorridos](skills/ux-15-principios/references/comparar.md) · [Licencia MIT](LICENSE)
+## ¿Cómo puede cambiar el inventario si el total sigue en 300?
+
+| Antes | Después |
+| --- | --- |
+| [![Dos conteos suman 300 y se debe revisar cada fila para descubrir las diferencias.](ejemplos/antes.png)](ejemplos/antes.png) | [![La tabla destaca diez cuadernos más y diez carpetas menos. Quedan dos cambios por revisar.](ejemplos/despues.png)](ejemplos/despues.png) |
+
+En este ejemplo ficticio, diez cuadernos más y diez carpetas menos dejan intacta la suma. El rediseño muestra la variación por artículo, permite aislar las diferencias y separa el conteo del avance de la revisión. Abre [el ejemplo interactivo](ejemplos/inventario.html) en tu navegador después de descargarlo. Funciona sin conexión. Puedes alternar las versiones, revisar dos filas y deshacer una marca.
+
+La comparación se inspira en [Niederer y colaboradores](https://doi.org/10.1109/TVCG.2017.2745298). Las barras comparten un eje central y las dos magnitudes conservan su signo y su cifra. Esta demostración permite verificar lo que hace la interfaz. Para saber si las personas cometen menos errores, hay que observarlas en una prueba.
+
+## Qué respalda cada principio
+
+La versión 2.0 abarca los 15 principios iniciales, cinco sobre simplicidad, percepción y progreso, y nueve sobre datos, errores y recuperación. La [bibliografía comentada](skills/ux-15-principios/references/evidencia.md) distingue experimentos, revisiones, máximas profesionales y analogías. Incluye 37 obras, 30 con DOI.
+
+| Pregunta | Dónde empezar |
+| --- | --- |
+| ¿Qué información necesita la persona para decidir? | [1–7 · Complejidad, agrupación y opciones](skills/ux-15-principios/references/evidencia.md#p01) |
+| ¿Cómo evitar que deba memorizar instrucciones? | [8–15 · Percepción, memoria y aprendizaje](skills/ux-15-principios/references/evidencia.md#p08) |
+| ¿Cómo destacar lo importante y mostrar el avance real? | [16–20 · Simplicidad, énfasis y progreso](skills/ux-15-principios/references/evidencia.md#p16) |
+| ¿Cómo detectar cambios, interrupciones y decisiones equivocadas? | [21–29 · Comparación, errores y recuperación](skills/ux-15-principios/references/evidencia.md#p21) |
+
+Un ejemplo de por qué importa el tipo de evidencia es el [principio 20](skills/ux-15-principios/references/evidencia.md#p20). El [metaanálisis de 2025](https://doi.org/10.1057/s41599-025-05000-w) halló una tendencia a retomar las tareas interrumpidas. No encontró una ventaja general de memoria para lo pendiente. La guía propone mostrar el último paso confirmado y comprobar cómo se retoma.
 
 ## Instalación
+
+Se mantiene el identificador original `ux-15-principios` para conservar las rutas y los comandos de instalación. El nombre visible es **29 principios de UX**. Si ya tienes la versión inicial, actualiza la misma carpeta.
 
 Desde el proyecto donde se va a utilizar, ejecuta este comando con la [CLI de skills](https://github.com/vercel-labs/skills).
 
@@ -26,7 +49,7 @@ En Codex, escribe `$ux-15-principios` seguido de tu petición. Adjunta una captu
 
 **Revisar sin editar**
 
-> $ux-15-principios Revisa esta captura de la lista de turnos en el móvil. Cubre los 15 principios, indica qué puedes comprobar y prioriza los tres problemas más importantes. No edites archivos.
+> $ux-15-principios Revisa esta captura de la lista de turnos en el móvil. Cubre los 29 principios, cita las fuentes de cada uno, indica qué puedes comprobar y prioriza los tres problemas más importantes. No edites archivos.
 
 **Diseñar**
 
@@ -34,11 +57,11 @@ En Codex, escribe `$ux-15-principios` seguido de tu petición. Adjunta una captu
 
 **Implementar y comprobar**
 
-> $ux-15-principios Mejora los filtros de este catálogo sin cambiar quién puede ver cada registro. Conserva los filtros activos al volver y prueba el recorrido con teclado y en una pantalla estrecha.
+> $ux-15-principios Mejora los filtros de este catálogo sin cambiar quién puede ver cada registro. Incluye capturas con datos ficticios. Conserva los filtros activos al volver y prueba el recorrido con teclado y en una pantalla estrecha.
 
 ## Qué entrega
 
-El agente ubica el obstáculo en una tarea concreta, explica la consecuencia y propone o aplica un cambio según tu petición. Si solicitas la revisión completa, registra los 15 principios con la evidencia disponible. Una captura permite analizar la distribución visual. Para verificar acciones, foco o persistencia se necesita observar el comportamiento.
+El agente ubica el obstáculo en una tarea concreta, explica la consecuencia y propone o aplica un cambio según tu petición. Si solicitas la revisión completa, registra los 29 principios y separa el respaldo bibliográfico de lo observado en el producto. Una captura permite analizar la distribución visual. Para verificar acciones, foco o persistencia se necesita observar el comportamiento.
 
 | En una lista de reservas | Ejemplo de hallazgo |
 | --- | --- |
@@ -67,7 +90,7 @@ Para ejecutar las pruebas desde la raíz, usa `python3 -m unittest discover -s t
 
 ## English
 
-A Spanish-language [Agent Skill](https://agentskills.io/specification) for reviewing, designing and improving a user journey. It pairs 15 UX principles with observable checks. Ask in your preferred language. The optional offline Python tool compares matched tasks and flags missing evidence or broken safeguards before reporting differences.
+A Spanish-language [Agent Skill](https://agentskills.io/specification) for reviewing, designing and improving a user journey. It pairs 29 UX principles with observable checks, annotated references and a BibTeX export. Ask in your preferred language. The optional offline Python tool compares matched tasks and flags missing evidence or broken safeguards before reporting differences.
 
 ## Licencia
 

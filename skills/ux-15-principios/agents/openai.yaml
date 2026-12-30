@@ -1,4 +1,0 @@
-interface:
-  display_name: "29 principios de UX"
-  short_description: "Evalúa interfaces con 29 principios, fuentes y pruebas"
-  default_prompt: "Usa $ux-15-principios para revisar este flujo, citar el respaldo de cada hallazgo y proponer pruebas de antes y después."

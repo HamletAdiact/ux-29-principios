@@ -1,5 +1,5 @@
 ---
-name: ux-15-principios
+name: ux-29-principios
 description: Revisa, diseña o simplifica un flujo de interfaz con 29 principios de UX, fuentes bibliográficas y pruebas de antes y después. Úsala para detectar fricción en formularios, búsquedas, tablas, navegación y confirmaciones a partir de capturas, prototipos o código. Útil cuando se pide una auditoría de usabilidad, reducir pasos o aplicar leyes de UX. Also for task-based UX reviews and redesigns.
 license: MIT
 ---

@@ -5,7 +5,7 @@ import re
 import unittest
 
 RAIZ = Path(__file__).resolve().parents[1]
-SKILL = RAIZ / "skills" / "ux-15-principios"
+SKILL = RAIZ / "skills" / "ux-29-principios"
 GUIA = (SKILL / "SKILL.md").read_text(encoding="utf-8")
 FICHAS = (SKILL / "references/evidencia.md").read_text(encoding="utf-8")
 BIB = (SKILL / "references/fuentes.bib").read_text(encoding="utf-8")
@@ -16,6 +16,16 @@ def enlaces(texto):
 
 
 class FuentesTest(unittest.TestCase):
+    def test_identificador_coherente_para_instalar_e_invocar(self):
+        portada = (RAIZ / "README.md").read_text(encoding="utf-8")
+        agente = (SKILL / "agents/openai.yaml").read_text(encoding="utf-8")
+        self.assertEqual(list((RAIZ / "skills").rglob("SKILL.md")), [SKILL / "SKILL.md"])
+        self.assertIn(f"name: {SKILL.name}", GUIA.split("---", 2)[1].splitlines())
+        self.assertIn(f"${SKILL.name} ", agente)
+        self.assertIn(f"${SKILL.name} ", portada)
+        self.assertIn(f"npx skills add HamletAdiact/{SKILL.name} --skill {SKILL.name}", portada)
+        self.assertEqual((SKILL / "LICENSE").read_bytes(), (RAIZ / "LICENSE").read_bytes())
+
     def test_cada_principio_conduce_a_su_ficha_y_sus_obras(self):
         filas = [f for f in GUIA.splitlines() if re.match(r"\| \d+\. ", f)]
         bloques = re.split(r'<a id="(p\d+)"></a>', FICHAS)[1:]

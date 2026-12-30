@@ -9,7 +9,7 @@ from copy import deepcopy
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-SKILL = RAIZ / "skills" / "ux-15-principios"
+SKILL = RAIZ / "skills" / "ux-29-principios"
 SCRIPT = SKILL / "scripts" / "comparar.py"
 EJEMPLO = SKILL / "assets" / "ejemplo.json"
 CONTRAEJEMPLO = SKILL / "assets" / "contraejemplo.json"

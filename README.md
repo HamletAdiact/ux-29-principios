@@ -4,6 +4,14 @@
 
 [Consultar los 29 principios](skills/ux-29-principios/SKILL.md) · [Guía en PDF](https://github.com/HamletAdiact/ux-29-principios/releases/latest/download/29-principios-ux-bibliografia.pdf) · [Leer la evidencia y sus límites](skills/ux-29-principios/references/evidencia.md) · [Descargar las 37 referencias en BibTeX](https://github.com/HamletAdiact/ux-29-principios/releases/latest/download/fuentes.bib) · [Licencia MIT](LICENSE)
 
+## Explora los 29 principios de forma visual
+
+[**Ver el índice visual completo**](ejemplos/29-principios/README.md) · [Descargar y abrir el taller interactivo](ejemplos/29-principios/index.html)
+
+Una escena original por principio, con las versiones antes y después, una prueba funcional y sus límites. Elige la regla, filtra por categoría o busca una tarea; la galería funciona sin conexión desde el HTML descargado. Hay comparativas de escritorio para las 29 reglas y ejemplos móviles.
+
+[![Galería de 29 reglas: presupuesto de pedido antes y después, con índice lateral.](ejemplos/29-principios/capturas/galeria.jpg)](ejemplos/29-principios/README.md)
+
 ## ¿Cómo puede cambiar el inventario si el total sigue en 300?
 
 | Antes | Después |
